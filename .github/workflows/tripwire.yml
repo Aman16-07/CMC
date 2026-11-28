@@ -1,0 +1,27 @@
+# Runs Premise tripwires every 6 hours. Vercel Cron on the Hobby plan is limited to once a
+# day (vercel.json keeps a daily run as a backup), so the 6-hour cadence comes from here.
+# Needs repository secrets: PREMISE_URL (e.g. https://premise-rho.vercel.app) and CRON_SECRET.
+name: tripwire
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Snapshot all saved theses
+        env:
+          PREMISE_URL: ${{ secrets.PREMISE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$PREMISE_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "PREMISE_URL / CRON_SECRET secrets are not set; skipping."
+            exit 0
+          fi
+          curl --fail-with-body -sS --max-time 300 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$PREMISE_URL/api/cron/snapshot"

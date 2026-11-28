@@ -43,3 +43,6 @@ next-env.d.ts
 
 # vercel
 .vercel
+
+# local monitoring store (dev without DATABASE_URL)
+.data

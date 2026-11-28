@@ -14,7 +14,8 @@
     "check-secrets": "node scripts/check-secrets.mjs --all",
     "probe": "tsx --env-file=.env.local scripts/probe-endpoints.ts",
     "eval-presets": "tsx --env-file=.env.local scripts/eval-presets.ts",
-    "record-fixtures": "tsx --env-file=.env.local scripts/record-fixtures.ts"
+    "record-fixtures": "tsx --env-file=.env.local scripts/record-fixtures.ts",
+    "telegram-setup": "tsx --env-file=.env.local scripts/telegram-setup.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
