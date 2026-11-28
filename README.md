@@ -230,6 +230,36 @@ npx vercel deploy --prod
 The **6-hour** cadence comes from `.github/workflows/tripwire.yml`; add repository secrets
 `PREMISE_URL` and `CRON_SECRET`. On Vercel Pro you can switch the cron to `0 */6 * * *` instead.
 
+## MCP server (bonus)
+
+`mcp/server.mts` is a stdio MCP server, so any MCP-capable assistant can use Premise:
+
+| Tool | Input | Returns |
+|---|---|---|
+| `check_thesis` | `text` (plain-English thesis) or `preset` (`sol`, `eth-btc`, `paxg`) | Verdict, every premise's value / threshold / status, and the CMC endpoint + field + timestamp behind each number (text + JSON) |
+| `replay_thesis` | `text` or `preset`, `days` (7-90) | Per premise: first day it broke, days intact/strained/broken, every state change; thesis verdict by day |
+
+```bash
+npm run mcp:smoke   # spawns the server and calls both tools
+```
+
+Claude Code / Claude Desktop config:
+
+```json
+{
+  "mcpServers": {
+    "premise": {
+      "command": "npx",
+      "args": ["tsx", "--env-file-if-exists=.env.local", "mcp/server.mts"],
+      "cwd": "/path/to/premise"
+    }
+  }
+}
+```
+
+`text` needs `ANTHROPIC_API_KEY` (for parsing). Presets need only `CMC_API_KEY`, or nothing at all
+with labeled sample data.
+
 ## Security
 
 - The CMC and Anthropic keys exist only in server-side environment variables. All CMC calls are

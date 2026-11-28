@@ -15,10 +15,13 @@
     "probe": "tsx --env-file=.env.local scripts/probe-endpoints.ts",
     "eval-presets": "tsx --env-file=.env.local scripts/eval-presets.ts",
     "record-fixtures": "tsx --env-file=.env.local scripts/record-fixtures.ts",
-    "telegram-setup": "tsx --env-file=.env.local scripts/telegram-setup.ts"
+    "telegram-setup": "tsx --env-file=.env.local scripts/telegram-setup.ts",
+    "mcp": "tsx --env-file-if-exists=.env.local mcp/server.mts",
+    "mcp:smoke": "tsx --env-file-if-exists=.env.local scripts/mcp-smoke.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@neondatabase/serverless": "^1.2.2",
     "next": "16.4.6",
     "react": "19.3.0",
