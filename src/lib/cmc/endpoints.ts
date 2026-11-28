@@ -18,7 +18,6 @@ export const EP = {
   fearGreedHistorical: "/v3/fear-and-greed/historical",
   cmc100Latest: "/v3/index/cmc100-latest",
   cmc100Historical: "/v3/index/cmc100-historical",
-  marketPairs: "/v2/cryptocurrency/market-pairs/latest",
   trending: "/v1/cryptocurrency/trending/latest",
   dexSpotPairs: "/v4/dex/spot-pairs/latest",
 } as const;
@@ -124,20 +123,6 @@ export interface CategoryDetail extends CategorySummary {
   }>;
 }
 
-export interface MarketPair {
-  exchange: { id: number; name: string; slug: string };
-  market_pair: string;
-  category: string;
-  quote: Record<string, { volume_24h: number; price: number; last_updated: string }>;
-}
-
-export interface MarketPairsResult {
-  id: number;
-  symbol: string;
-  num_market_pairs: number;
-  market_pairs: MarketPair[];
-}
-
 export interface TrendingCoin {
   id: number;
   symbol: string;
@@ -184,6 +169,12 @@ export function isoDay(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Full ISO timestamp. /v3/index/cmc100-historical rejects date-only values that
+ *  /v3/cryptocurrency/quotes/historical accepts, so we always send the full form. */
+export function isoTs(d: Date): string {
+  return d.toISOString();
+}
+
 // ---------------------------------------------------------------------------
 // Endpoint calls
 // ---------------------------------------------------------------------------
@@ -209,8 +200,8 @@ export function quotesHistorical(ids: number[], timeStart: Date, timeEnd: Date) 
     EP.quotesHistorical,
     {
       id: ids.join(","),
-      time_start: isoDay(timeStart),
-      time_end: isoDay(timeEnd),
+      time_start: isoTs(timeStart),
+      time_end: isoTs(timeEnd),
       interval: "daily",
       convert: "USD",
     },
@@ -225,7 +216,7 @@ export function globalLatest() {
 export function globalHistorical(timeStart: Date, timeEnd: Date) {
   return cmcGet<{ quotes: GlobalHistoricalPoint[] }>(
     EP.globalHistorical,
-    { time_start: isoDay(timeStart), time_end: isoDay(timeEnd), interval: "daily", convert: "USD" },
+    { time_start: isoTs(timeStart), time_end: isoTs(timeEnd), interval: "daily", convert: "USD" },
     { ttl: 300 },
   );
 }
@@ -245,7 +236,7 @@ export function cmc100Latest() {
 export function cmc100Historical(timeStart: Date, timeEnd: Date) {
   return cmcGet<Cmc100HistoricalPoint[]>(
     EP.cmc100Historical,
-    { time_start: isoDay(timeStart), time_end: isoDay(timeEnd), interval: "daily" },
+    { time_start: isoTs(timeStart), time_end: isoTs(timeEnd), interval: "daily" },
     { ttl: 300 },
   );
 }
@@ -256,14 +247,6 @@ export function categories() {
 
 export function category(id: string, limit = 100) {
   return cmcGet<CategoryDetail>(EP.category, { id, start: 1, limit, convert: "USD" }, { ttl: 120 });
-}
-
-export function marketPairs(id: number, limit = 100) {
-  return cmcGet<MarketPairsResult>(
-    EP.marketPairs,
-    { id, limit, category: "spot", convert: "USD" },
-    { ttl: 120 },
-  );
 }
 
 export function trending(limit = 100) {

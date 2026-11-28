@@ -16,7 +16,6 @@ import {
   globalLatest,
   historicalAssets,
   isoDay,
-  marketPairs,
   pickQuote,
   quotesHistorical,
   quotesLatest,
@@ -275,13 +274,20 @@ export async function computeLatest(p: Premise, asOf: Date): Promise<MetricResul
       const qa = pickQuote(a?.quote) as unknown as Record<string, number> | undefined;
       const assetChange = qa?.[win.field];
       if (!a || typeof assetChange !== "number" || !Number.isFinite(assetChange)) missing(`Asset ${win.field}`, EP.quotesLatest);
+      // The category object's own last_updated is stale (2025 in live responses, see
+      // API_FEEDBACK.md), so the freshest coin quote timestamp is used instead.
+      const coinsUpdated = coins
+        .map((c) => c.quote?.USD?.last_updated ?? "")
+        .filter(Boolean)
+        .sort()
+        .at(-1) ?? detail.call.cmcTimestamp;
       return {
         value: assetChange - catChange,
         formula: `${sym} ${win.field} ${fmt(assetChange, 4)}% − mcap-weighted "${cat.name}" ${win.field} ${fmt(catChange, 4)}% (${coins.length} coins)`,
-        dataTimestamp: detail.data.last_updated ?? a.last_updated,
+        dataTimestamp: coinsUpdated,
         evidence: [
           ev(cats, `data[name="${cat.name}"].id`, cat.id, cat.last_updated, cat),
-          ev(detail, `data.coins[].quote.USD.${win.field} (mcap-weighted)`, Number(catChange.toFixed(4)), detail.data.last_updated, {
+          ev(detail, `data.coins[].quote.USD.${win.field} (mcap-weighted)`, Number(catChange.toFixed(4)), coinsUpdated, {
             id: detail.data.id,
             name: detail.data.name,
             num_tokens: detail.data.num_tokens,
@@ -368,33 +374,6 @@ export async function computeLatest(p: Premise, asOf: Date): Promise<MetricResul
         evidence: [
           ev(latest, `data[id=${id}].quote[symbol=USD].volume_24h`, q.volume_24h, q.last_updated ?? "", stripTags(a)),
           ev(latest, `data[id=${id}].quote[symbol=USD].market_cap`, q.market_cap, q.last_updated ?? "", pick(q, ["market_cap", "volume_24h", "last_updated"])),
-        ],
-      };
-    }
-
-    case "exchange_concentration": {
-      const sym = p.asset!;
-      const id = await assetId(sym);
-      const mp = await marketPairs(id);
-      const byEx = new Map<string, number>();
-      let total = 0;
-      for (const pair of mp.data?.market_pairs ?? []) {
-        const v = pair.quote?.USD?.volume_24h;
-        if (!Number.isFinite(v)) continue;
-        byEx.set(pair.exchange.name, (byEx.get(pair.exchange.name) ?? 0) + v);
-        total += v;
-      }
-      if (total === 0) missing("market pair volume", EP.marketPairs);
-      const [topName, topVol] = [...byEx.entries()].sort((x, y) => y[1] - x[1])[0];
-      return {
-        value: (topVol / total) * 100,
-        formula: `${topName} ${fmt(topVol)} ÷ total ${fmt(total)} across ${mp.data.market_pairs.length} pairs × 100`,
-        dataTimestamp: mp.call.cmcTimestamp,
-        evidence: [
-          ev(mp, "data.market_pairs[].quote.USD.volume_24h grouped by exchange.name", Number(((topVol / total) * 100).toFixed(4)), mp.call.cmcTimestamp, {
-            num_market_pairs: mp.data.num_market_pairs,
-            market_pairs: mp.data.market_pairs.slice(0, 3),
-          }),
         ],
       };
     }

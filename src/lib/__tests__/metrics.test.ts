@@ -109,7 +109,7 @@ const fearGreedRoute: Route = (u) =>
     : undefined;
 
 const forbidden: Route = (u) =>
-  u.pathname === "/v2/cryptocurrency/market-pairs/latest"
+  u.pathname === "/v1/cryptocurrency/trending/latest"
     ? { status: 403, body: { status: { error_code: 1006, error_message: "Your API Key subscription plan doesn't support this endpoint." } } }
     : undefined;
 
@@ -131,7 +131,7 @@ const solThesis: Thesis = {
     { id: "p1", label: "alts gaining on BTC", metric: "btc_dominance", comparator: "<", threshold: 57 },
     { id: "p2", label: "SOL beating BTC", metric: "price_change_vs_btc", asset: "SOL", window_days: 30, comparator: ">", threshold: 0 },
     { id: "p3", label: "not extreme greed", metric: "fear_greed", comparator: "<", threshold: 75 },
-    { id: "p4", label: "not one-exchange", metric: "exchange_concentration", comparator: "<", threshold: 40 },
+    { id: "p4", label: "SOL is trending", metric: "trending", asset: "SOL", comparator: ">", threshold: 0.5 },
   ],
 };
 
@@ -215,7 +215,7 @@ describe("replayThesis (mocked CMC)", () => {
 
     // fear & greed history endpoint not routed here -> error, but replay continues
     expect(r.premises[2].error).toBeDefined();
-    // exchange concentration has no historical endpoint
+    // trending has no historical endpoint
     expect(r.premises[3].replayable).toBe(false);
     expect(r.premises[3].error?.kind).toBe("not_replayable");
 

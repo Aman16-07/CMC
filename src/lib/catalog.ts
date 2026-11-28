@@ -1,5 +1,10 @@
 /**
- * The fixed metric catalog. Premises may ONLY reference metrics listed here.
+ * The fixed metric catalog.
+ *
+ * Dropped after the live tier probe (see API_FEEDBACK.md):
+ *   exchange_concentration - /v2/cryptocurrency/market-pairs/latest returns HTTP 403
+ *   (error_code 1006, "plan doesn't support this endpoint") on the Startup plan.
+ * Premises may ONLY reference metrics listed here.
  * The LLM picks a metric id + params + comparator + threshold; deterministic code
  * in src/lib/metrics.ts fetches CMC data and computes the value.
  */
@@ -12,7 +17,6 @@ export const METRIC_IDS = [
   "fear_greed",
   "cmc100_change",
   "liquidity_ratio",
-  "exchange_concentration",
   "supply_dilution",
   "dex_volume_24h",
   "dex_liquidity",
@@ -154,20 +158,6 @@ export const CATALOG: Record<MetricId, MetricDef> = {
     replay: true,
     strainFloor: 0.5,
     example: "> 2",
-  },
-  exchange_concentration: {
-    id: "exchange_concentration",
-    label: "Exchange concentration",
-    description:
-      "Share of the asset's spot volume (top 100 market pairs) on its single largest exchange, in percent. Lower = less dependent on one venue.",
-    unit: "%",
-    endpoints: ["/v2/cryptocurrency/market-pairs/latest"],
-    jsonPath: "data.market_pairs[].exchange.name, data.market_pairs[].quote.USD.volume_24h",
-    computation: "max_exchange(sum volume_24h) / sum(volume_24h) * 100",
-    params: { asset: true },
-    replay: false,
-    strainFloor: 2,
-    example: "< 40",
   },
   supply_dilution: {
     id: "supply_dilution",
