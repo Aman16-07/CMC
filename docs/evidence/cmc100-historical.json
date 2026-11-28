@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v3/index/cmc100-historical?time_start=2026-11-23&time_end=2026-11-28&interval=daily",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 400,
+  "recordedAt": "2026-11-28T13:45:55.857Z",
+  "response": {
+    "status": {
+      "timestamp": "2026-11-28T13:45:55.692Z",
+      "error_code": "400",
+      "error_message": "'time_end' must be a valid ISO 8601 timestamp or unix time value",
+      "elapsed": 7,
+      "credit_count": 0
+    }
+  }
+}

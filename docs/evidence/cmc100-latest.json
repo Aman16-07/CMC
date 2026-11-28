@@ -1,0 +1,51 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v3/index/cmc100-latest",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:55.202Z",
+  "response": {
+    "data": {
+      "value": 115.15,
+      "value_24h_percentage_change": -4,
+      "last_update": "2026-11-28T13:45:00.000Z",
+      "next_update": "2026-11-28T13:50:00.000Z",
+      "constituents": [
+        {
+          "id": 1,
+          "name": "Bitcoin",
+          "symbol": "BTC",
+          "url": "https://coinmarketcap.com/currencies/bitcoin",
+          "weight": 67.99
+        },
+        {
+          "id": 1027,
+          "name": "Ethereum",
+          "symbol": "ETH",
+          "url": "https://coinmarketcap.com/currencies/ethereum",
+          "weight": 11.47
+        },
+        {
+          "id": 1839,
+          "name": "BNB",
+          "symbol": "BNB",
+          "url": "https://coinmarketcap.com/currencies/bnb",
+          "weight": 4.14
+        },
+        "… 97 more items omitted"
+      ]
+    },
+    "status": {
+      "timestamp": "2026-11-28T13:45:55.035Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 6,
+      "credit_count": 1
+    }
+  }
+}

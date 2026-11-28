@@ -11,7 +11,9 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "prepare": "git config core.hooksPath .githooks",
-    "check-secrets": "node scripts/check-secrets.mjs --all"
+    "check-secrets": "node scripts/check-secrets.mjs --all",
+    "probe": "tsx --env-file=.env.local scripts/probe-endpoints.ts",
+    "eval-presets": "tsx --env-file=.env.local scripts/eval-presets.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

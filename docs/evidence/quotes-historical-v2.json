@@ -1,0 +1,82 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v2/cryptocurrency/quotes/historical?id=5426&count=3&interval=daily&convert=USD",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:49.571Z",
+  "response": {
+    "data": {
+      "id": 5426,
+      "name": "Solana",
+      "symbol": "SOL",
+      "is_active": 1,
+      "is_fiat": 0,
+      "quotes": [
+        {
+          "timestamp": "2026-11-25T00:00:00.000Z",
+          "quote": {
+            "USD": {
+              "price": 69.63576917371229,
+              "percent_change_1h": -0.399605865375,
+              "percent_change_24h": -3.258354818074,
+              "percent_change_7d": -7.279226036127,
+              "percent_change_30d": -31.222492179196,
+              "volume_24h": 2590691198.5,
+              "market_cap": 41233209311.78624,
+              "circulating_supply": 592126859.53,
+              "total_supply": 638164077.87,
+              "timestamp": "2026-11-25T00:00:00.000Z"
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-26T00:00:00.000Z",
+          "quote": {
+            "USD": {
+              "price": 70.39323949686796,
+              "percent_change_1h": -0.115127151604,
+              "percent_change_24h": 1.087760402655,
+              "percent_change_7d": -4.384410990717,
+              "percent_change_30d": -30.135091963257,
+              "volume_24h": 3144437536.89,
+              "market_cap": 41685706826.66086,
+              "circulating_supply": 592183384.72,
+              "total_supply": 638224855.54,
+              "timestamp": "2026-11-26T00:00:00.000Z"
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-27T00:00:00.000Z",
+          "quote": {
+            "USD": {
+              "price": 70.93060359265002,
+              "percent_change_1h": -0.065715874898,
+              "percent_change_24h": 0.763374579182,
+              "percent_change_7d": -2.924645553742,
+              "percent_change_30d": -29.946369286525,
+              "volume_24h": 1657312513.33,
+              "market_cap": 42007841259.63289,
+              "circulating_supply": 592238598.46,
+              "total_supply": 638285710.27,
+              "timestamp": "2026-11-27T00:00:00.000Z"
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "timestamp": "2026-11-28T13:45:49.406Z",
+      "error_code": 0,
+      "error_message": null,
+      "elapsed": 7,
+      "credit_count": 1,
+      "notice": null
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v3/fear-and-greed/historical?start=1&limit=5",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:54.551Z",
+  "response": {
+    "data": [
+      {
+        "timestamp": "1795737600",
+        "value": 9,
+        "value_classification": "Extreme fear"
+      },
+      {
+        "timestamp": "1795651200",
+        "value": 10,
+        "value_classification": "Extreme fear"
+      },
+      {
+        "timestamp": "1795564800",
+        "value": 9,
+        "value_classification": "Extreme fear"
+      },
+      "… 2 more items omitted"
+    ],
+    "status": {
+      "timestamp": "2026-11-28T13:45:54.385Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 4,
+      "credit_count": 1
+    }
+  }
+}

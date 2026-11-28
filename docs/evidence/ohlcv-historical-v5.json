@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v5/cryptocurrency/ohlcv/historical?id=5426&interval=1d&count=3",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:50.253Z",
+  "response": {
+    "data": [
+      [
+        69.63576917371229,
+        70.80768983248258,
+        65.85301202552341,
+        "… 7 more items omitted"
+      ],
+      [
+        70.39323949686796,
+        71.6701523556014,
+        69.87885669296621,
+        "… 7 more items omitted"
+      ],
+      [
+        70.93275945219673,
+        73.7773855008659,
+        70.32177002348436,
+        "… 7 more items omitted"
+      ]
+    ],
+    "status": {
+      "timestamp": "2026-11-28T13:45:50.087Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 33,
+      "credit_count": 1
+    }
+  }
+}

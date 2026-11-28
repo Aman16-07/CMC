@@ -1,0 +1,64 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v1/cryptocurrency/categories?start=1&limit=5000",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:51.172Z",
+  "response": {
+    "data": [
+      {
+        "id": "6051a82066fc1b42617d6dc0",
+        "name": "Filesharing",
+        "title": "Filesharing",
+        "description": "The File-sharing category includes decentralized protocols enabling peer-to-peer file sharing and distribution over blockchain networks, providing censorship-resistant alternatives to centralized file hosting services.",
+        "volume": 120231950.54526208,
+        "num_tokens": 51,
+        "avg_price_change": -6.910039738444136,
+        "market_cap": 1212030148.7462986,
+        "market_cap_change": -4.716732986434,
+        "volume_change": 18.412028984722,
+        "last_updated": "2021-11-10T10:35:12.354Z"
+      },
+      {
+        "id": "605e2d3ed41eae1066535f7d",
+        "name": "Winklevoss Capital Portfolio",
+        "title": "Winklevoss Capital Portfolio",
+        "description": "The Winklevoss Capital Portfolio category tracks tokens that have received investment from Winklevoss Capital, the investment firm of Bitcoin pioneers and Gemini exchange co-founders Tyler and Cameron Winklevoss.",
+        "volume": 37270938840.064316,
+        "num_tokens": 6,
+        "avg_price_change": -3.5994131725808347,
+        "market_cap": 1406094242234.7427,
+        "market_cap_change": -3.497610154667,
+        "volume_change": 20.457735669397,
+        "last_updated": "2021-11-10T17:49:59.639Z"
+      },
+      {
+        "id": "60bdcb4acd44627a464e36c5",
+        "name": "Doggone Doggerel",
+        "title": "Doggone Doggerel",
+        "description": "The Doggone Doggerel category includes meme tokens inspired by dog-themed internet poetry and humor, a niche segment within the broader dog meme coin ecosystem driven by community creativity and speculative interest.",
+        "volume": 573099254.7605695,
+        "num_tokens": 448,
+        "avg_price_change": -3.2099065381087857,
+        "market_cap": 11784593090.165977,
+        "market_cap_change": -3.545170504323,
+        "volume_change": 4.481873452277,
+        "last_updated": "2024-09-14T06:49:50.123Z"
+      },
+      "… 358 more items omitted"
+    ],
+    "status": {
+      "timestamp": "2026-11-28T13:45:50.741Z",
+      "error_code": 0,
+      "error_message": null,
+      "elapsed": 4,
+      "credit_count": 1,
+      "notice": null
+    }
+  }
+}

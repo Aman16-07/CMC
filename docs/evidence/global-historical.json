@@ -1,0 +1,84 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v1/global-metrics/quotes/historical?time_start=2026-11-23&time_end=2026-11-28&interval=daily&convert=USD",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:53.264Z",
+  "response": {
+    "data": {
+      "quotes": [
+        {
+          "timestamp": "2026-11-24T00:00:00.000Z",
+          "quote": {
+            "USD": {
+              "timestamp": "2026-11-24T00:00:00.000Z",
+              "total_market_cap": 2092365020090.91,
+              "total_volume_24h": 98716771505.77,
+              "total_volume_24h_reported": 748064622179.16,
+              "altcoin_market_cap": 861093530347.71,
+              "altcoin_volume_24h": 53800286870.92,
+              "altcoin_volume_24h_reported": 482690706921.13
+            }
+          },
+          "btc_dominance": 58.8459,
+          "eth_dominance": 9.9832,
+          "active_cryptocurrencies": 7901,
+          "active_exchanges": 989,
+          "active_market_pairs": 106418
+        },
+        {
+          "timestamp": "2026-11-25T00:00:00.000Z",
+          "quote": {
+            "USD": {
+              "timestamp": "2026-11-25T00:00:00.000Z",
+              "total_market_cap": 2050514386555.06,
+              "total_volume_24h": 73649771910.73,
+              "total_volume_24h_reported": 581094963669.17,
+              "altcoin_market_cap": 848613281492.6,
+              "altcoin_volume_24h": 40832022609.05,
+              "altcoin_volume_24h_reported": 380043097352.41
+            }
+          },
+          "btc_dominance": 58.6146,
+          "eth_dominance": 10.0023,
+          "active_cryptocurrencies": 7857,
+          "active_exchanges": 989,
+          "active_market_pairs": 105978
+        },
+        {
+          "timestamp": "2026-11-26T00:00:00.000Z",
+          "quote": {
+            "USD": {
+              "timestamp": "2026-11-26T00:00:00.000Z",
+              "total_market_cap": 2070895277649.73,
+              "total_volume_24h": 85268529794.33,
+              "total_volume_24h_reported": 721576500534.81,
+              "altcoin_market_cap": 856005452729.6,
+              "altcoin_volume_24h": 44719251466.24,
+              "altcoin_volume_24h_reported": 478070936138.13
+            }
+          },
+          "btc_dominance": 58.665,
+          "eth_dominance": 9.9846,
+          "active_cryptocurrencies": 7840,
+          "active_exchanges": 989,
+          "active_market_pairs": 106075
+        },
+        "… 2 more items omitted"
+      ]
+    },
+    "status": {
+      "timestamp": "2026-11-28T13:45:53.099Z",
+      "error_code": 0,
+      "error_message": null,
+      "elapsed": 14,
+      "credit_count": 1,
+      "notice": null
+    }
+  }
+}

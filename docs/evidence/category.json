@@ -1,0 +1,191 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v1/cryptocurrency/category?id=625d09d246203827ab52dd53&start=1&limit=100&convert=USD",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:51.942Z",
+  "response": {
+    "data": {
+      "id": "625d09d246203827ab52dd53",
+      "name": "Tokenized Gold",
+      "title": "Tokenized Gold",
+      "description": "The Tokenized Gold category specifically includes tokens backed by or tracking the price of physical gold, combining the security of gold as a store of value with the accessibility of blockchain-based assets.",
+      "volume": 221172433.17788264,
+      "coins": [
+        {
+          "id": 5176,
+          "name": "Tether Gold",
+          "symbol": "XAUt",
+          "slug": "tether-gold",
+          "tags": [
+            "ethereum-ecosystem",
+            "bnb-chain-ecosystem",
+            "tokenized-gold",
+            "… 6 more items omitted"
+          ],
+          "quote": {
+            "USD": {
+              "price": 3643.151845184634,
+              "tvl": 3032831489,
+              "volume_24h": 150108629.88075233,
+              "volume_change_24h": 10.083020048544,
+              "percent_change_1h": -0.128416463487,
+              "percent_change_24h": 0.277355420033,
+              "percent_change_7d": 2.818092135899,
+              "percent_change_30d": -9.468478915565,
+              "percent_change_60d": -12.485949713347,
+              "percent_change_90d": -18.277150606703,
+              "market_cap": 2730263841.9496017,
+              "market_cap_dominance": 0.1344,
+              "fully_diluted_market_cap": 3014408065.47,
+              "last_updated": "2026-11-28T13:45:04.000Z"
+            }
+          },
+          "num_market_pairs": 510,
+          "date_added": "2020-02-07T00:00:00.000Z",
+          "max_supply": null,
+          "circulating_supply": 749423.564532,
+          "total_supply": 827417.63,
+          "self_reported_circulating_supply": 48450,
+          "self_reported_market_cap": 176510706.89919552,
+          "is_active": 1,
+          "infinite_supply": false,
+          "is_fiat": 0,
+          "minted_market_cap": 3014408065.47,
+          "cmc_rank": 27,
+          "platform": {
+            "id": 1027,
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "slug": "ethereum",
+            "token_address": "0x68749665FF8D2d112Fa859AA293F07A622782F38"
+          },
+          "tvl_ratio": 0.90054708,
+          "last_updated": "2026-11-28T13:45:48.139Z"
+        },
+        {
+          "id": 4705,
+          "name": "PAX Gold",
+          "symbol": "PAXG",
+          "slug": "pax-gold",
+          "tags": [
+            "ethereum-ecosystem",
+            "tokenized-gold",
+            "real-world-assets-protocols",
+            "… 4 more items omitted"
+          ],
+          "quote": {
+            "USD": {
+              "price": 3641.5559431867778,
+              "tvl": null,
+              "volume_24h": 67575432.82843405,
+              "volume_change_24h": -21.661391856891,
+              "percent_change_1h": -0.160864940167,
+              "percent_change_24h": 0.319438238393,
+              "percent_change_7d": 2.659538752713,
+              "percent_change_30d": -9.630894844197,
+              "percent_change_60d": -12.622973735321,
+              "percent_change_90d": -18.468443893137,
+              "market_cap": 1628875108.1314182,
+              "market_cap_dominance": 0.0801,
+              "fully_diluted_market_cap": 1628875108.13,
+              "last_updated": "2026-11-28T13:45:04.000Z"
+            }
+          },
+          "num_market_pairs": 441,
+          "date_added": "2019-09-26T00:00:00.000Z",
+          "max_supply": null,
+          "circulating_supply": 447301.959257,
+          "total_supply": 447301.959257,
+          "self_reported_circulating_supply": 0,
+          "self_reported_market_cap": 0,
+          "is_active": 1,
+          "infinite_supply": true,
+          "is_fiat": 0,
+          "minted_market_cap": 1628875108.13,
+          "cmc_rank": 39,
+          "platform": {
+            "id": 1027,
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "slug": "ethereum",
+            "token_address": "0x45804880de22913dafe09f4980848ece6ecbaf78"
+          },
+          "tvl_ratio": null,
+          "last_updated": "2026-11-28T13:45:48.253Z"
+        },
+        {
+          "id": 34212,
+          "name": "Matrixdock Gold",
+          "symbol": "XAUM",
+          "slug": "matrixdock-gold",
+          "tags": [
+            "commodities",
+            "ethereum-ecosystem",
+            "asset-backed-token",
+            "… 11 more items omitted"
+          ],
+          "quote": {
+            "USD": {
+              "price": 3646.7653578949034,
+              "tvl": null,
+              "volume_24h": 344551.0573963371,
+              "volume_change_24h": -27.342407923715,
+              "percent_change_1h": -0.126646738026,
+              "percent_change_24h": 0.228336140584,
+              "percent_change_7d": 3.156471821115,
+              "percent_change_30d": -9.424615826382,
+              "percent_change_60d": -12.164527785492,
+              "percent_change_90d": -18.081660180441,
+              "market_cap": 63307531.48774997,
+              "market_cap_dominance": 0,
+              "fully_diluted_market_cap": 63307531.49,
+              "last_updated": "2026-11-28T13:45:04.000Z"
+            }
+          },
+          "num_market_pairs": 35,
+          "date_added": "2024-11-25T09:55:55.000Z",
+          "max_supply": null,
+          "circulating_supply": 17359.91358772,
+          "total_supply": 17359.91358772,
+          "self_reported_circulating_supply": 2057.47,
+          "self_reported_market_cap": 7503110.320908027,
+          "is_active": 1,
+          "infinite_supply": true,
+          "is_fiat": 0,
+          "minted_market_cap": 63307531.49,
+          "cmc_rank": 283,
+          "platform": {
+            "id": 1027,
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "slug": "ethereum",
+            "token_address": "0x2103E845C5E135493Bb6c2A4f0B8651956eA8682"
+          },
+          "tvl_ratio": null,
+          "last_updated": "2026-11-28T13:45:48.253Z"
+        },
+        "… 25 more items omitted"
+      ],
+      "num_tokens": 28,
+      "last_updated": "2025-07-02T14:20:02.375Z",
+      "avg_price_change": 0.4191013890312559,
+      "market_cap": 4472591401.045447,
+      "market_cap_change": 0.386754978292,
+      "volume_change": -1.627981675707
+    },
+    "status": {
+      "timestamp": "2026-11-28T13:45:51.768Z",
+      "error_code": 0,
+      "error_message": null,
+      "elapsed": 119,
+      "credit_count": 1,
+      "notice": null
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v1/dex/platform/list",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:59.348Z",
+  "response": {
+    "data": [
+      {
+        "id": 14,
+        "n": "BNB Smart Chain (BEP20)",
+        "uf": "https://bscscan.com/token/%s",
+        "dn": "BSC",
+        "txuf": "https://bscscan.com/tx/%s",
+        "v": true,
+        "p": false,
+        "addrUrl": "https://bscscan.com/address/%s",
+        "chId": 56,
+        "puf": "https://bscscan.com/address/%s",
+        "wcId": 7192,
+        "hl": 0,
+        "pltA": "BSC",
+        "na": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "cid": 1839
+      },
+      {
+        "id": 16,
+        "n": "Solana",
+        "uf": "https://solscan.io/token/%s",
+        "dn": "Solana",
+        "txuf": "https://solscan.io/tx/%s",
+        "v": true,
+        "p": false,
+        "addrUrl": "https://solscan.io/account/%s",
+        "chId": -1,
+        "puf": "https://solscan.io/address/%s",
+        "wcId": 16116,
+        "hl": 0,
+        "pltA": "SOL",
+        "na": "So11111111111111111111111111111111111111111",
+        "cid": 5426
+      },
+      {
+        "id": 199,
+        "n": "Base",
+        "uf": "https://basescan.org/token/%s",
+        "dn": "Base",
+        "txuf": "https://basescan.org/tx/%s",
+        "v": true,
+        "p": false,
+        "addrUrl": "https://basescan.org/address/%s",
+        "chId": 8453,
+        "puf": "https://basescan.org/address/%s",
+        "wcId": 2396,
+        "hl": 0,
+        "pltA": "BASE",
+        "cid": 27716
+      },
+      "… 246 more items omitted"
+    ],
+    "status": {
+      "timestamp": "2026-11-28T13:45:59.162Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 15,
+      "credit_count": 1
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v1/cryptocurrency/map?symbol=SOL",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:46.966Z",
+  "response": {
+    "data": [
+      {
+        "id": 5426,
+        "name": "Solana",
+        "symbol": "SOL",
+        "slug": "solana",
+        "rank": 7,
+        "is_active": 1,
+        "first_historical_data": "2020-04-10T04:55:00.000Z",
+        "last_historical_data": "2026-11-28T13:40:00.000Z",
+        "platform": null
+      },
+      {
+        "id": 16116,
+        "name": "Wrapped Solana",
+        "symbol": "SOL",
+        "slug": "wrapped-solana",
+        "rank": 7685,
+        "is_active": 1,
+        "first_historical_data": "2022-01-17T19:40:00.000Z",
+        "last_historical_data": "2026-11-28T13:40:00.000Z",
+        "platform": {
+          "id": 16,
+          "name": "Solana",
+          "symbol": "SOL",
+          "slug": "solana",
+          "token_address": "So11111111111111111111111111111111111111112"
+        }
+      },
+      {
+        "id": 591,
+        "name": "Solcoin",
+        "symbol": "SOL",
+        "slug": "solcoin",
+        "rank": null,
+        "is_active": 0,
+        "platform": null
+      },
+      "… 5 more items omitted"
+    ],
+    "status": {
+      "timestamp": "2026-11-28T13:45:46.798Z",
+      "error_code": 0,
+      "error_message": null,
+      "elapsed": 1,
+      "credit_count": 0,
+      "notice": null
+    }
+  }
+}

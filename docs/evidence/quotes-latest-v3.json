@@ -1,0 +1,147 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/latest?id=5426%2C1&convert=USD",
+    "headers": {
+      "X-CMC_PRO_API_KEY": "<redacted>",
+      "Accept": "application/json"
+    }
+  },
+  "httpStatus": 200,
+  "recordedAt": "2026-11-28T13:45:47.620Z",
+  "response": {
+    "data": [
+      {
+        "tags": [
+          {
+            "slug": "mineable",
+            "name": "Mineable",
+            "category": "OTHERS"
+          },
+          {
+            "slug": "pow",
+            "name": "PoW",
+            "category": "ALGORITHM"
+          },
+          {
+            "slug": "sha-256",
+            "name": "SHA-256",
+            "category": "ALGORITHM"
+          },
+          "… 34 more items omitted"
+        ],
+        "id": 1,
+        "name": "Bitcoin",
+        "symbol": "BTC",
+        "slug": "bitcoin",
+        "is_active": 1,
+        "infinite_supply": false,
+        "is_fiat": 0,
+        "circulating_supply": 20117925,
+        "total_supply": 20117925,
+        "max_supply": 21000000,
+        "date_added": "2010-07-13T00:00:00.000Z",
+        "num_market_pairs": 12794,
+        "cmc_rank": 1,
+        "last_updated": "2026-11-28T13:45:33.042Z",
+        "tvl_ratio": null,
+        "platform": null,
+        "self_reported_circulating_supply": null,
+        "self_reported_market_cap": null,
+        "minted_market_cap": 1186280025894.38,
+        "quote": [
+          {
+            "id": 2781,
+            "symbol": "USD",
+            "price": 58966.321123792666,
+            "volume_24h": 26063811350.537113,
+            "volume_change_24h": 22.207081202718,
+            "cex_volume_24h": 26012201022.434666,
+            "dex_volume_24h": 51610328.102448165,
+            "percent_change_1h": -0.344124822234,
+            "percent_change_24h": -3.896119928537,
+            "percent_change_7d": -2.241612266126,
+            "percent_change_30d": -26.156868084847,
+            "percent_change_60d": -29.945952359597,
+            "percent_change_90d": -25.153641236274,
+            "market_cap": 1186280025894.3765,
+            "market_cap_dominance": 58.3263,
+            "fully_diluted_market_cap": 1238292743599.65,
+            "minted_market_cap": 1186280025894.38,
+            "tvl": null,
+            "last_updated": "2026-11-28T13:45:04.000Z"
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "slug": "pos",
+            "name": "PoS",
+            "category": "ALGORITHM"
+          },
+          {
+            "slug": "platform",
+            "name": "Platform",
+            "category": "CATEGORY"
+          },
+          {
+            "slug": "solana-ecosystem",
+            "name": "Solana Ecosystem",
+            "category": "PLATFORM"
+          },
+          "… 16 more items omitted"
+        ],
+        "id": 5426,
+        "name": "Solana",
+        "symbol": "SOL",
+        "slug": "solana",
+        "is_active": 1,
+        "infinite_supply": true,
+        "is_fiat": 0,
+        "circulating_supply": 592430467.3051686,
+        "total_supply": 638346393.5342133,
+        "max_supply": null,
+        "date_added": "2020-04-10T00:00:00.000Z",
+        "num_market_pairs": 1193,
+        "cmc_rank": 7,
+        "last_updated": "2026-11-28T13:45:33.117Z",
+        "tvl_ratio": null,
+        "platform": null,
+        "self_reported_circulating_supply": 525236893.3,
+        "self_reported_market_cap": 36866417108.90157,
+        "minted_market_cap": 44805581451.33,
+        "quote": [
+          {
+            "id": 2781,
+            "symbol": "USD",
+            "price": 70.19007533395897,
+            "volume_24h": 2248223963.989388,
+            "volume_change_24h": 13.223947423031,
+            "cex_volume_24h": 2242022543.952015,
+            "dex_volume_24h": 6201420.037372701,
+            "percent_change_1h": -0.87491322918,
+            "percent_change_24h": -4.212078344507,
+            "percent_change_7d": -0.133571544731,
+            "percent_change_30d": -30.022272643787,
+            "percent_change_60d": -42.045761163417,
+            "percent_change_90d": -34.348740265456,
+            "market_cap": 41582739130.2823,
+            "market_cap_dominance": 2.0477,
+            "fully_diluted_market_cap": 44805581451.33,
+            "minted_market_cap": 44805581451.33,
+            "tvl": null,
+            "last_updated": "2026-11-28T13:45:04.000Z"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "timestamp": "2026-11-28T13:45:47.454Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 5,
+      "credit_count": 1
+    }
+  }
+}
