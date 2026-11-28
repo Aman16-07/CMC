@@ -91,7 +91,7 @@ export function validatePremise(p: Premise, thesisAsset: string): { premise?: Pr
 export function describePremise(p: Premise): string {
   const def = CATALOG[p.metric];
   const parts: string[] = [def.label];
-  if (p.asset) parts[0] = `${p.asset} ${def.label.toLowerCase()}`;
+  if (p.asset) parts[0] = `${p.asset} · ${def.label}`;
   if (p.category) parts.push(`vs "${p.category}"`);
   if (p.network && p.dex) parts.push(`(${p.network}/${p.dex})`);
   if (p.window_days) parts.push(`over ${p.window_days}d`);
