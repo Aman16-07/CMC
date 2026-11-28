@@ -138,7 +138,7 @@ export function PremiseApp() {
                 {status.cmc === "live" ? "Live CMC data" : "Sample data"}
               </span>
             )}
-            <a className="hidden hover:text-text sm:inline" href="https://github.com/Aman16-07/premise" target="_blank" rel="noreferrer">
+            <a className="hidden hover:text-text sm:inline" href="https://github.com/Aman16-07/CMC" target="_blank" rel="noreferrer">
               GitHub
             </a>
           </div>
