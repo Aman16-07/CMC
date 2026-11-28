@@ -14,11 +14,13 @@ const PATTERNS = [
   { name: "Anthropic API key", re: /sk-ant-[A-Za-z0-9_-]{20,}/ },
   { name: "Telegram bot token", re: /\b\d{8,10}:[A-Za-z0-9_-]{35}\b/ },
   { name: "Postgres URL with password", re: /postgres(?:ql)?:\/\/[^\s:@/]+:[^\s@/]{6,}@/ },
-  // CMC Pro API keys are UUIDs. Only flag UUIDs that sit next to a key-ish word.
+  // CMC Pro API keys are 32 hex chars (with or without UUID dashes). Flag them next to a key-ish word.
   {
     name: "CoinMarketCap API key",
-    re: /(?:CMC|X-CMC_PRO_API_KEY|API_KEY|apiKey)["'\s:=]{1,6}[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i,
+    re: /(?:CMC|API_KEY|apiKey)["'\s:=]{1,6}(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b/i,
   },
+  // Any bare 32-hex token in a header assignment
+  { name: "API key header value", re: /X-CMC_PRO_API_KEY["'\s:]{1,6}["'][0-9a-f]{32}["']/i },
   { name: "Generic secret assignment", re: /(?:SECRET|TOKEN|PASSWORD)\s*=\s*["']?[A-Za-z0-9_\-]{24,}/ },
 ];
 
